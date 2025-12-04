@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Arm Xbox Controller UI</title>
+
+<style>
+body {
+  background: #0f1624;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #111a2b;
+  padding: 25px;
+  border-radius: 20px;
+  width: 420px;
+  box-shadow: 0px 0px 20px #0008;
+}
+
+h2 { margin-bottom: 15px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cluster {
+  background: #182337;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.btn-pad {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.xbtn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  color: #000;
+  transition: transform .1s;
+}
+
+.xbtn:active { transform: scale(0.9); }
+
+.yellow { background: #ffd447; }
+.green  { background: #7df47e; }
+.blue   { background: #7db7ff; }
+.red    { background: #ff7b7b; }
+
+.action-bar {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bigbtn {
+  width: 30%;
+  padding: 14px;
+  border-radius: 10px;
+  background: #1f2b44;
+  color: white;
+  border: 2px solid #32476b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bigbtn:active { transform: scale(0.92); }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>Xbox-Style Robot Arm Controller</h2>
+
+  <div class="grid">
+
+    <!-- LEFT CLUSTER → Gripper & Elbow -->
+    <div class="cluster">
+      <h3>Gripper/ Elbow</h3>
+      <div class="btn-pad">
+        <button class="xbtn yellow" onclick="sendButton('Gripper', 1)">X</button>
+        <button class="xbtn green"  onclick="sendButton('Gripper', -1)">Y</button>
+        <button class="xbtn blue"   onclick="sendButton('Elbow', 1)">A</button>
+        <button class="xbtn red"    onclick="sendButton('Elbow', -1)">B</button>
+      </div>
+    </div>
+
+    <!-- RIGHT CLUSTER → Shoulder & Base -->
+    <div class="cluster">
+      <h3>Shoulder / Base</h3>
+      <div class="btn-pad">
+        <button class="xbtn yellow" onclick="sendButton('Shoulder', 1)">X</button>
+        <button class="xbtn green"  onclick="sendButton('Shoulder', -1)">Y</button>
+        <button class="xbtn blue"   onclick="sendButton('Base', 1)">A</button>
+        <button class="xbtn red"    onclick="sendButton('Base', -1)">B</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar">
+    <button class="bigbtn" onclick="toggleButton('Record')">Record</button>
+    <button class="bigbtn" onclick="toggleButton('Play')">Play</button>
+    <button class="bigbtn" onclick="sendButton('Calibrate',1)">Calibrate</button>
+  </div>
+</div>
+
+<script>
+var websocketRobotArmInput;
+var webSocketRobotArmInputUrl = "ws://" + window.location.hostname + "/RobotArmInput";
+
+window.onload = function() {
+  initRobotArmInputWebSocket();
+};
+
+function initRobotArmInputWebSocket() {
+  websocketRobotArmInput = new WebSocket(webSocketRobotArmInputUrl);
+
+  websocketRobotArmInput.onopen = function(){};
+  websocketRobotArmInput.onclose = function(){ setTimeout(initRobotArmInputWebSocket, 2000); };
+}
+
+function sendButton(key, value) {
+  websocketRobotArmInput.send(key + "," + value);
+}
+
+function toggleButton(buttonID) {
+  let state = document.getElementById(buttonID + "_state") || { value: "OFF" };
+
+  state.value = (state.value === "ON") ? "OFF" : "ON";
+  sendButton(buttonID, state.value === "ON" ? 1 : 0);
+}
+</script>
+
+</body>
+</html>

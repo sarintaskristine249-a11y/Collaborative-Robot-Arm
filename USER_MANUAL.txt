@@ -1,0 +1,151 @@
+APPENDIX B: USER MANUAL
+I.	Introduction 
+This User Manual provides step-by-step instructions on how to install, run, and operate the ESP32-based Collaborate robot Arm Control System. The system uses WiFi-based control through a web interface where the user can move servos, record movements, activate emergency stop, and reset system operation.
+II.	System Requirements
+2.1	Hardware Requirements
+•	ESP32 Development Board
+•	5 Servo Motors (Base, Shoulder, Elbow, Arm, Gripper)
+•	Emergency Stop Button (Pin 14)
+•	Reset/Start Button (Pin 12)
+•	Emergency LED (Pin 16)
+•	Reset LED (Pin 17)
+•	5V Power Supply (for servos)
+•	USB Cable for programming
+•	Laptop or PC
+2.2	 Software Requirements
+•	Arduino IDE (latest version)
+•	ESP32 Board Manager installed
+•	Required libraries:
+•	WiFi
+•	AsyncTCP
+•	ESPAsyncWebServer
+•	ESP32Servo
+•	Web browser: Chrome, Firefox, Edge (recommended)	
+III.  Installation Guide
+3.1	Install Arduino IDE
+•	Download Arduino IDE from the official Arduino website. 
+•	https://www.arduino.cc/en/software/ 
+•	Install and run the software.
+3.2	Install ESP32 Board Manager
+1.	Go to File → Preferences.
+2.	In “Additional Board Manager URLs”, add:
+https://espressif.github.io/arduino-esp32/package_esp32_index.json
+3.	Go to Tools → Board → Board Manager.
+4.	Search for ESP32 and click Install.
+
+3.3	Install Required Libraries
+1.	Open Sketch → Include Library → Manage Libraries.
+2.	Search and install these libraries:
+•	ESPAsyncWebServer
+•	AsyncTCP
+•	ESP32Servo
+3.	Restart Arduino IDE (recommended).
+
+3.4	Load the Program
+1.	Open the provided .ino source code.
+2.	Ensure the WiFi credentials for soft AP mode are correct:
+o	SSID: RobotArm
+o	Password: 12345678
+3.	Connect the ESP32 to your computer via USB.
+4.	Go to Tools → Port and select the correct COM port.
+5.	Select the board: ESP32 Dev Module.
+6.	Click Upload.
+IV. Running the System
+4.1	Powering the Cobot Arm
+1.	After uploading, keep ESP32 connected to USB OR
+2.	Power using an external 5V supply (recommended for servo stability).
+4.2	Accessing the Web Interface
+1.	The ESP32 broadcasts a WiFi network named: RobotArm
+2.	Connect to this WiFi using password: 12345678.
+3.	Open any browser and go to:
+http://192.168.4.1
+4.	The “Cobot Arm Controller” page will load.
+V. Using the Web Interface
+The web interface contains sliders, control buttons, mode buttons, and movement playback tools.
+5.1	Servo Control Sliders
+Each servo has a slider labeled:
+•	Base
+•	Shoulder
+•	Elbow
+•	Arm
+•	Gripper
+•	Slide left/right to move servos.
+•	Real-time control via WebSocket ensures instant movement.
+5.2	Action Buttons
+Record
+•	Saves the sequence of servo movements.
+Play
+•	Replays the recorded movement sequence automatically.
+Reset)
+•	Clears previous recordings and returns servos to default positions (90°.)
+History Button - only 10 histories can record
+•	Shows previously recorded actions
+
+5.3	Timing and Info Boxes
+1.	Some versions include timers displaying playback duration.
+2.	An information box summarizes system messages or instructions.
+VI. Emergency and Reset System
+6.1 Emergency Stop Button (Pin 14)
+Pressing the emergency button will:
+•	Immediately disable all servo movements
+•	Disable all buttons in the web interface
+•	Turn ON the Emergency LED
+•	Web UI displays “Emergency Activated” state
+This is a safety feature that prevents unwanted movement.
+6.2 Reset / Start Button (Pin 12)
+Pressing the reset/start button will:
+•	Re-enable servo movements
+•	Turn OFF emergency LED
+•	Turn ON Reset LED
+•	Reactivate all controls in the web interface
+•	Display a green “START” bubble/notification on the screen
+
+
+VII. Troubleshooting Guide
+Problem	Possible Cause
+
+	Solution
+
+
+Webpage not opening
+
+	Not connected to ESP32 WiFi
+
+	Reconnect to RobotArm WiFi
+
+
+Servos not moving
+
+	Insufficient power
+
+	Use a stable 5V supply
+
+
+Emergency mode stuck
+
+	Button stuck or pin not reading
+
+	Press reset button (Pin 12)
+
+
+No COM port
+
+	USB cable defective
+
+	Replace cable
+
+
+Code fails to upload
+
+	Wrong board setting
+
+	Select ESP32 Dev Module
+
+VIII. Safety Precautions
+1.	Do not touch moving servo arms.
+2.	Keep wiring organized to avoid short circuits.
+3.	Use emergency stop immediately if the arm behaves unexpectedly.
+4.	Disconnect power when modifying circuit connections.
+
+
+
